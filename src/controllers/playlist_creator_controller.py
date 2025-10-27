@@ -8,13 +8,14 @@ class PlaylistCreatorControler:
             musics= self.__get_all_music_and_verify()
             playlist = self.__create_playlist(musics)
             return self.__format_response(playlist)
+        
         except Exception as exception:
-            self.__format_error_response(exception)
+            return self.__format_error_response(exception)
 
 
     def __get_all_music_and_verify(self)-> list:
         musics = musics_repository.get_all_songs()
-        if musics in []:
+        if musics == []:
             raise Exception("Nenhuma música registrada!")
         
         return musics

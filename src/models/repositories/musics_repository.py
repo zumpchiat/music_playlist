@@ -9,7 +9,8 @@ class __MusicRepository:
 
     def find_music(self, music_title:str) -> Music:
         for music in self.__music_list:
-            return music
+            if music.title == music_title:
+                return music
         return None
     
     def get_all_songs(self) -> list:
